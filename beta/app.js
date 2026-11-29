@@ -3,7 +3,7 @@
  * 原则：只采集原始资料，不做任何核对。先存手机（离线队列），再上传云端。 */
 (function () {
   'use strict';
-  var VERSION = '1.9.54-t55';
+  var VERSION = '1.9.54-t56';
   var PL_MIX_MAX = 10;      // v1.9.52.2 P-052：一托最多 10 种商品，超过 2 种要确认「混托 N 样」
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var app = $('#app');
@@ -130,6 +130,21 @@
       while (b.length % 4) b += '=';
       var json = decodeURIComponent(Array.prototype.map.call(atob(b), function (c) { return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2); }).join(''));
       var o = JSON.parse(json);
+      // A 第一段 (P-235 #5)：一次性授权链接 {u, s}：先向后台领这台设备自己的钥匙（第一台领走；再开 = 已被使用 / 24 小时没领 = 已过期）
+      if (o.u && !o.d && TOKEN_RE.test(o.s || '')) {
+        var role = o.r === 'up' || o.r === 'rc' || o.r === 'wc' ? o.r : '';
+        toast('正在领取授权…', 2000);
+        fetch(o.u, { method: 'POST', body: JSON.stringify({ action: 'claim', s: o.s }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.ok && TOKEN_RE.test(d.d || '')) {
+              cfg = { u: o.u, d: d.d, r: role }; CFGK.save(cfg); authMsg = ''; cfgHold = false; setSession(null);
+              toast('设置已保存', 2500); route();
+            } else { authMsg = (d && d.message) || '设置链接无效'; toast(authMsg, 5000); route(); }
+          }, function () { authMsg = '网络不通：请连上网络后重新打开这条授权链接'; toast(authMsg, 5000); route(); });
+        history.replaceState(null, '', location.pathname + '#/');
+        return true;
+      }
       if (o.u && TOKEN_RE.test(o.d || '')) {
         cfg = { u: o.u, d: o.d, r: o.r === 'up' || o.r === 'rc' || o.r === 'wc' ? o.r : '' }; CFGK.save(cfg); authMsg = ''; cfgHold = false;
         if (inAppBrowser()) setTimeout(function () { var N = window.AWMS_NEW; if (N && N.showAuth && N.flag('login') === 'new') return; /* P-106 #3 #28：新登录页自己提示，不弹旧弹窗 */ modal('<h3>请用 Chrome 打开</h3><p>现在是在聊天软件（WhatsApp / 微信等）里面打开的。设置只保存在这里，以后从桌面图标或 Chrome 打开会找不到。</p><p>请点右上角 <b>⋮</b> →「<b>在 Chrome 中打开</b>」（或复制链接到 Chrome 打开）。</p><div class="row"><button class="btn save" id="iaOk">知道了</button></div>', function (m) { $('#iaOk', m).onclick = closeModal; }); }, 300);
