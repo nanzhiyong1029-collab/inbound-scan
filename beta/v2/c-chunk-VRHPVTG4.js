@@ -1,1 +1,0 @@
-import{e,f as n,g as o}from"./c-chunk-I5T7V5QV.js";import{h as s}from"./c-chunk-73ZJJBVL.js";function m({active:l}){let r=n(null),t=o().modTabs(l);return e(()=>{o().bindModTabs()}),t?s("div",{ref:r,class:"v2-mods",dangerouslySetInnerHTML:{__html:t}}):null}export{m as a};
