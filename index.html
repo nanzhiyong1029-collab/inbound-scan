@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="zh-CN" translate="no" class="notranslate">
+<html lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f3864">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.onrender.com https://*.supabase.co https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://*.onrender.com; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<title>AWMS 0.9 过渡版</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1220">
+<title>旧版已停用</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=1.9.52.4">
+<style>
+body{margin:0;font-family:"Noto Sans CJK SC","Noto Sans Myanmar",sans-serif;background:#F1F5F9;color:#0F172A;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.b{max-width:420px;background:#fff;border:2px solid #F59E0B;border-radius:16px;padding:22px}
+h1{font-size:24px;margin:0 0 12px}
+p{font-size:17px;line-height:1.6;margin:10px 0}
+.en{color:#334155}.my{color:#334155}
+</style>
 </head>
 <body>
-<header id="bar">
-  <button id="back" class="icon" aria-label="返回" hidden>&#8592;</button>
-  <div id="title">入库扫码</div>
-  <div id="net" title="网络状态"><span class="dot"></span><span id="netText"></span></div>
-  <button id="menuBtn" class="icon" aria-label="菜单">&#8942;</button>
-</header>
-<main id="app"></main>
-<div id="toast" role="status" aria-live="polite"></div>
-<div id="modal" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js" integrity="sha384-c9d8RFSL+u3exBOJ4Yp3HUJXS4znl9f+z66d1y54ig+ea249SpqR+w1wyvXz/lk+" crossorigin="anonymous" defer></script>
-<script src="app.js?v=1.9.52.4" defer></script>
+<div class="b" id="stopped">
+<h1>⛔ 旧版已停用</h1>
+<p>系统已搬到新版。请找仓管要新的 PDA 链接。</p>
+<p class="en">This old page is closed — the system has moved. Ask the warehouse supervisor for the new link.</p>
+<p class="my">စနစ်ဟောင်းကို ပိတ်လိုက်ပါပြီ။ လင့်ခ်အသစ်ကို ဂိုဒေါင်တာဝန်ခံထံ တောင်းပါ။</p>
+</div>
+<script>
+// P-341 (11-30): the old page (1.9.52.4) is replaced by this notice; the new service worker takes over and drops the old page's cache
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
 </body>
 </html>
