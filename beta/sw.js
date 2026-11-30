@@ -1,11 +1,11 @@
 // 离线缓存 APP 外壳（不缓存 API 请求）
-var CACHE = 'inbound-scan-v1.9.54-t71+v2-5b8f87';
+var CACHE = 'inbound-scan-v1.9.54+v2-85c78c';
 var LIB = 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
 // v1.6 缅甸文字体（拣货缅甸语用），离线也要能显示
 var FONTS = [400, 700].map(function (w) { return 'https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-myanmar@5.2.5/files/noto-sans-myanmar-myanmar-' + w + '-normal.woff2'; });
-var FILES = ['./', 'index.html', 'style.css?v=1.9.54-t71', 'app.js?v=1.9.54-t71', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+var FILES = ['./', 'index.html', 'style.css?v=1.9.54', 'app.js?v=1.9.54', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 // B5 新前端（docs/24 A5）：v2/ 的全部文件一起预缓存（没打开过的新页面断网也能开）。下一行由 AWMS 仓库 scripts/pda-publish.mjs 写入，缓存名也跟着带上新前端的构建号
-var V2 = ["v2/boot.js?b=5b8f87","v2/c-above-HDIS3MOX.js","v2/c-chunk-2FF3UV5M.js","v2/c-chunk-5IFP3I75.js","v2/c-chunk-6HPY7PUJ.js","v2/c-chunk-6WP2LB3B.js","v2/c-chunk-6X6MWN6A.js","v2/c-chunk-73ZJJBVL.js","v2/c-chunk-B6LPGSR2.js","v2/c-chunk-DKER67H4.js","v2/c-chunk-DT67CSHN.js","v2/c-chunk-DX3CYBOJ.js","v2/c-chunk-EBHUF5FS.js","v2/c-chunk-F5EGKMTO.js","v2/c-chunk-FLCGNQAE.js","v2/c-chunk-FTLYD7IN.js","v2/c-chunk-HQOYRHNV.js","v2/c-chunk-HYBGJUC6.js","v2/c-chunk-KLCYHEGR.js","v2/c-chunk-LVWMQ2BJ.js","v2/c-chunk-NUM4BHEM.js","v2/c-chunk-O5MQIGTH.js","v2/c-chunk-O7RIE5TQ.js","v2/c-chunk-V7JLFZ5J.js","v2/c-chunk-VDH6FHKL.js","v2/c-chunk-XBLLEPWT.js","v2/c-chunk-XOCBVOQI.js","v2/c-chunk-Z2ILWPOE.js","v2/p-auth.js?b=5b8f87","v2/p-is.js?b=5b8f87","v2/p-lc.js?b=5b8f87","v2/p-ld.js?b=5b8f87","v2/p-map.js?b=5b8f87","v2/p-mv2.js?b=5b8f87","v2/p-pl.js?b=5b8f87","v2/p-q.js?b=5b8f87","v2/p-sort.js?b=5b8f87","v2/p-sys.js?b=5b8f87","v2/p-t.js?b=5b8f87","v2/perf.js?b=5b8f87"];
+var V2 = ["v2/boot.js?b=85c78c","v2/c-chunk-2JFWFQFJ.js","v2/c-chunk-4T6CXLRM.js","v2/c-chunk-65SABOAS.js","v2/c-chunk-7YCVGKBB.js","v2/c-chunk-KLVLF777.js","v2/c-chunk-KWMWSZK6.js","v2/c-chunk-MG6T5BAY.js","v2/c-chunk-SK57Z6HS.js","v2/c-chunk-W7RPIC3X.js","v2/p-is.js?b=85c78c","v2/p-ld.js?b=85c78c","v2/p-pl.js?b=85c78c","v2/p-q.js?b=85c78c","v2/p-t.js?b=85c78c","v2/perf.js?b=85c78c"];
 FILES = FILES.concat(V2);
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES).then(function () { return Promise.all([LIB].concat(FONTS).map(function (u) { return c.add(u).catch(function () { }); })); }); }).then(function () { return self.skipWaiting(); }));
