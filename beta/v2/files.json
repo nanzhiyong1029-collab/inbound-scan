@@ -1,5 +1,5 @@
 {
- "build": "240c10",
+ "build": "b9db24",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
