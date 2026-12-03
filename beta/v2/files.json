@@ -1,5 +1,5 @@
 {
- "build": "67e431",
+ "build": "db3fad",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
@@ -26,12 +26,12 @@
   "v2/c-chunk-QEDJHNTT.js",
   "v2/c-chunk-RLP6QUMS.js",
   "v2/c-chunk-SS3GTW6E.js",
+  "v2/c-chunk-STYNU4B3.js",
   "v2/c-chunk-TSWTCEFV.js",
   "v2/c-chunk-U2JHY45T.js",
   "v2/c-chunk-UBURR7CC.js",
   "v2/c-chunk-V7PN3HGG.js",
   "v2/c-chunk-WM2JUHY4.js",
-  "v2/c-chunk-YZEHTWIJ.js",
   "v2/p-auth.js",
   "v2/p-is.js",
   "v2/p-lc.js",
