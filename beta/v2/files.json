@@ -1,5 +1,5 @@
 {
- "build": "26c854",
+ "build": "77d9e2",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
@@ -31,7 +31,7 @@
   "v2/c-chunk-UBURR7CC.js",
   "v2/c-chunk-V7PN3HGG.js",
   "v2/c-chunk-WM2JUHY4.js",
-  "v2/c-chunk-XINF74O4.js",
+  "v2/c-chunk-WNGHZBO4.js",
   "v2/p-auth.js",
   "v2/p-is.js",
   "v2/p-lc.js",
