@@ -1,5 +1,5 @@
 {
- "build": "197d3c",
+ "build": "bf1251",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
