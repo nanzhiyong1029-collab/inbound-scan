@@ -1,9 +1,9 @@
 // 离线缓存 APP 外壳（不缓存 API 请求）
-var CACHE = 'inbound-scan-v1.9.54-t173+v2-ec944a';
+var CACHE = 'inbound-scan-v1.9.54-t175+v2-ec944a';
 var LIB = 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
 // v1.6 缅甸文字体（拣货缅甸语用），离线也要能显示
 var FONTS = [400, 700].map(function (w) { return 'https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-myanmar@5.2.5/files/noto-sans-myanmar-myanmar-' + w + '-normal.woff2'; });
-var FILES = ['./', 'index.html', 'style.css?v=1.9.54-t173', 'app.js?v=1.9.54-t173', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+var FILES = ['./', 'index.html', 'style.css?v=1.9.54-t175', 'app.js?v=1.9.54-t175', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 // B5 新前端（docs/24 A5）：v2/ 的全部文件一起预缓存（没打开过的新页面断网也能开）。下一行由 AWMS 仓库 scripts/pda-publish.mjs 写入，缓存名也跟着带上新前端的构建号
 var V2 = ["v2/boot.js?b=ec944a","v2/c-above-IMJB3MU7.js","v2/c-chunk-3H5XAJXP.js","v2/c-chunk-6PKAN5DO.js","v2/c-chunk-6WP2LB3B.js","v2/c-chunk-6X6MWN6A.js","v2/c-chunk-73ZJJBVL.js","v2/c-chunk-7SIB5A6U.js","v2/c-chunk-AHRUS4GK.js","v2/c-chunk-ANUEVBR2.js","v2/c-chunk-ANWGG64X.js","v2/c-chunk-B6LPGSR2.js","v2/c-chunk-DC7QUDL5.js","v2/c-chunk-HQOYRHNV.js","v2/c-chunk-HVFRI3PJ.js","v2/c-chunk-KBPVSCSS.js","v2/c-chunk-KPVHVX5C.js","v2/c-chunk-L67LB7TG.js","v2/c-chunk-MPVLKH3Z.js","v2/c-chunk-NNHOGP7F.js","v2/c-chunk-QEDJHNTT.js","v2/c-chunk-RLP6QUMS.js","v2/c-chunk-RRXFSURM.js","v2/c-chunk-SIHJF7YN.js","v2/c-chunk-SS3GTW6E.js","v2/c-chunk-SZ5B4454.js","v2/c-chunk-TSWTCEFV.js","v2/c-chunk-U2JHY45T.js","v2/c-chunk-WM2JUHY4.js","v2/c-chunk-XFLN2ZBL.js","v2/p-auth.js?b=ec944a","v2/p-is.js?b=ec944a","v2/p-lc.js?b=ec944a","v2/p-ld.js?b=ec944a","v2/p-map.js?b=ec944a","v2/p-mv2.js?b=ec944a","v2/p-pl.js?b=ec944a","v2/p-q.js?b=ec944a","v2/p-sort.js?b=ec944a","v2/p-sys.js?b=ec944a","v2/p-t.js?b=ec944a","v2/perf.js?b=ec944a"];
 FILES = FILES.concat(V2);
