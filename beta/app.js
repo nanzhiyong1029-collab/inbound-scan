@@ -3,7 +3,9 @@
  * 原则：只采集原始资料，不做任何核对。先存手机（离线队列），再上传云端。 */
 (function () {
   'use strict';
-  var VERSION = '1.9.54-t242';
+  var VERSION = '1.9.54-t243';
+  /** P-777: what people see = 「1.0 · t242」 (大版本 · t 编号); VERSION itself stays the cache / request version */
+  var showVer = function (v) { var m = /-t(\d+)$/.exec(v); return m ? '1.0 · t' + m[1] : v; };
   var PL_MIX_MAX = 10;      // v1.9.52.2 P-052：一托最多 10 种商品，超过 2 种要确认「混托 N 样」
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var app = $('#app');
@@ -834,7 +836,7 @@
     var n = outbox.length + tqCount + ldPendN, admin = myMods().indexOf('dv') >= 0;
     modal('<div class="menu v2menu">' +
       '<div class="v2m-who"><div><span>人</span><b>' + esc(operator || '未登录') + '</b></div><div><span>设备</span><b>' + esc((sess && sess.dev) || device) + '</b></div>' +
-      '<div><span>版本</span><b>' + esc(VERSION) + '</b></div><div class="' + (n ? 'pend' : '') + '"><span>待同步</span><b>' + n + ' 笔</b></div></div>' +
+      '<div><span>版本</span><b>' + esc(showVer(VERSION)) + '</b></div><div class="' + (n ? 'pend' : '') + '"><span>待同步</span><b>' + n + ' 笔</b></div></div>' +
       '<button id="mSync" class="v2m-big pri">⇪ 立即同步</button>' +
       othersNote() +
       '<button id="mOp" class="v2m-big">退出 / 切换员工</button>' +
@@ -858,7 +860,7 @@
   function openMenuClassic() {
     if (v2Home()) return openMenuV2();
     modal('<div class="menu">' +
-      '<div class="hint">员工：<b>' + esc(operator || '未登录') + '</b> · 设备 ' + esc((sess && sess.dev) || device) + ' · v' + VERSION + (window.AWMS_NEW && window.AWMS_NEW.build ? ' · v2-' + esc(window.AWMS_NEW.build) : '') + '</div>' +
+      '<div class="hint">员工：<b>' + esc(operator || '未登录') + '</b> · 设备 ' + esc((sess && sess.dev) || device) + ' · ' + showVer(VERSION) + (window.AWMS_NEW && window.AWMS_NEW.build ? ' · v2-' + esc(window.AWMS_NEW.build) : '') + '</div>' +
       '<div class="hint">本机长期保存：' + (persisted === true ? '<b style="color:#1a7f37">已批准</b>（清理缓存不会掉线）' : persisted === false ? '<b style="color:#b45309">未批准</b>（建议把 APP 添加到主屏幕）' : '不支持') + '</div>' +
       '<button id="mSync">立即上传（待同步 ' + (outbox.length + tqCount + ldPendN) + '）</button>' +
       othersNote() +
