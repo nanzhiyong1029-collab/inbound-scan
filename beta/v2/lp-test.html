@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- P-750 第 0 步：标签机（芯烨 XP-P323B）真机试打。隐藏测试页（不进菜单，不进启动包）：/p/v2/lp-test.html。
+     方式 A = 安卓 Chrome Web Bluetooth 直接发 TSPL；方式 B = 交给 RawBT 打印中转 App。只发一张 76×100 的 TEST + Code128。 -->
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>标签机试打（测试）</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;margin:12px;color:#111}
+button{font-size:16px;padding:10px 14px;margin:4px 0;width:100%;border:1px solid #888;border-radius:6px;background:#f5f5f5}
+pre{background:#f0f0f0;padding:8px;font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:45vh;overflow:auto}
+label{display:block;margin:6px 0}
+</style></head><body>
+<h3>标签机试打（测试页）</h3>
+<p>纸 76×100 mm。先「连接打印机」，再「印一张」。日志里会列出打印机的服务 / 特征值（GATT UUID），请截图或抄给规划。</p>
+<label>每次发送字节数 <input id="chunk" type="number" value="100" min="20" max="512" style="width:80px"></label>
+<button id="conn">① 连接打印机（Web Bluetooth）</button>
+<button id="print" disabled>② 印一张（TEST + Code128）</button>
+<button id="rawbt">方式 B：交给 RawBT 印同一张</button>
+<pre id="log"></pre>
+<script>
+var logEl = document.getElementById('log');
+function log(s) { logEl.textContent += s + '\n'; logEl.scrollTop = logEl.scrollHeight; }
+// 常见热敏 / 标签打印机的 BLE 服务（芯烨等）：Web Bluetooth 只让读这里列出的服务
+var SERVICES = ['000018f0-0000-1000-8000-00805f9b34fb', '0000ff00-0000-1000-8000-00805f9b34fb', '0000ffe0-0000-1000-8000-00805f9b34fb',
+  '0000fee7-0000-1000-8000-00805f9b34fb', '0000ae30-0000-1000-8000-00805f9b34fb', 'e7810a71-73ae-499d-8c15-faa9aef0c3f2',
+  '49535343-fe7d-4ae5-8fa9-9fafd205e455'];
+function tspl() {
+  return 'SIZE 76 mm,100 mm\r\nGAP 2 mm,0 mm\r\nDIRECTION 1\r\nCLS\r\n' +
+    'TEXT 40,40,"3",0,3,3,"TEST"\r\n' +
+    'BARCODE 40,220,"128",160,1,0,3,6,"PLT-TEST-0001"\r\n' +
+    'TEXT 40,460,"2",0,1,1,"P-750 ' + new Date().toISOString().slice(0, 19) + '"\r\n' +
+    'PRINT 1,1\r\n';
+}
+var ch = null;
+document.getElementById('conn').onclick = async function () {
+  if (!navigator.bluetooth) { log('✗ 这个浏览器没有 Web Bluetooth（要安卓 Chrome，网址要 https）'); return; }
+  try {
+    var dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: SERVICES });
+    log('设备：' + (dev.name || '(无名)') + ' id=' + dev.id);
+    var gatt = await dev.gatt.connect();
+    var svcs = await gatt.getPrimaryServices();
+    for (var i = 0; i < svcs.length; i++) {
+      var s = svcs[i]; log('服务 ' + s.uuid);
+      var cs = await s.getCharacteristics();
+      for (var j = 0; j < cs.length; j++) {
+        var c = cs[j], p = c.properties;
+        var f = ['read', 'write', 'writeWithoutResponse', 'notify', 'indicate'].filter(function (k) { return p[k]; }).join(',');
+        log('  特征值 ' + c.uuid + ' [' + f + ']');
+        if (!ch && (p.write || p.writeWithoutResponse)) ch = c;
+      }
+    }
+    if (!svcs.length) log('✗ 没有读到服务（这台的服务不在 SERVICES 名单里？）');
+    if (ch) { log('→ 用这个特征值发：' + ch.uuid); document.getElementById('print').disabled = false; }
+    else log('✗ 没有可写的特征值');
+  } catch (e) { log('✗ 连接失败：' + e); }
+};
+document.getElementById('print').onclick = async function () {
+  var data = new TextEncoder().encode(tspl());
+  var n = Math.max(20, Math.min(512, +document.getElementById('chunk').value || 100));
+  var t0 = performance.now();
+  try {
+    for (var i = 0; i < data.length; i += n) {
+      var part = data.slice(i, i + n);
+      if (ch.properties.writeWithoutResponse && ch.writeValueWithoutResponse) await ch.writeValueWithoutResponse(part);
+      else await ch.writeValue(part);
+    }
+    log('✓ 已发送 ' + data.length + ' 字节，用时 ' + Math.round(performance.now() - t0) + ' ms（每次 ' + n + ' 字节）');
+  } catch (e) { log('✗ 发送失败：' + e + '（可把每次字节数改小到 20 再试）'); }
+};
+document.getElementById('rawbt').onclick = function () {
+  // RawBT：把原始指令（TSPL）交给 App，App 用经典蓝牙发给打印机
+  var b64 = btoa(tspl());
+  log('交给 RawBT（' + tspl().length + ' 字节）');
+  location.href = 'intent:base64,' + b64 + '#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;';
+};
+log('浏览器：' + navigator.userAgent);
+</script>
+</body></html>
