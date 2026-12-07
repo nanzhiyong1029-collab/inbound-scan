@@ -3,7 +3,7 @@
  * 原则：只采集原始资料，不做任何核对。先存手机（离线队列），再上传云端。 */
 (function () {
   'use strict';
-  var VERSION = '1.9.54-t241';
+  var VERSION = '1.9.54-t242';
   var PL_MIX_MAX = 10;      // v1.9.52.2 P-052：一托最多 10 种商品，超过 2 种要确认「混托 N 样」
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var app = $('#app');
@@ -7176,7 +7176,12 @@
       document.addEventListener('visibilitychange', function () { if (!document.hidden) chk(); });
       setInterval(chk, 30 * 60e3);
     }).catch(function () { });
-    navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadCtl) showUpdateBar(); hadCtl = true; });
+    // P-774 #1: the new worker can take over AFTER this page already loaded the new app.js → only show the bar when sw.js is a
+    // different version from the one running (its cache name carries the version); unreadable → show it as before
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadCtl) fetch('sw.js', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) { if (t.indexOf("'inbound-scan-v" + VERSION + "+") < 0 && t.indexOf("'inbound-scan-v" + VERSION + "'") < 0) showUpdateBar(); }, function () { showUpdateBar(); });
+      hadCtl = true;
+    });
   }
   /** v1.6.2 有新版本：顶部一条“点这里更新”（不用清浏览器数据，也不会丢资料） */
   function showUpdateBar() {
@@ -7187,6 +7192,7 @@
       b.textContent = '更新中…'; location.reload();
     };
     document.body.appendChild(b);
+    document.body.classList.add('has-upd'); // P-774 #1: pages lift their bottom buttons above the bar (old Chrome has no :has)
   }
 
   // B5 新前端（docs/24 A3）：借给 v2/boot.js 的东西（只借，不复制；会变的用函数取当前值）
