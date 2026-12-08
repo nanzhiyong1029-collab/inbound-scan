@@ -1,5 +1,5 @@
 {
- "build": "ad2cb2",
+ "build": "f02cd2",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
@@ -24,8 +24,8 @@
   "v2/c-chunk-UKDL3CMT.js",
   "v2/c-chunk-V2E2XHEG.js",
   "v2/c-chunk-VDW6ZG6Y.js",
-  "v2/c-chunk-W2OVXBWF.js",
   "v2/c-chunk-W7NVZ2DZ.js",
+  "v2/c-chunk-WR7WO46V.js",
   "v2/c-chunk-X5SLYXSX.js",
   "v2/c-chunk-YHFJHRYN.js",
   "v2/c-chunk-YQMYZDHA.js",
