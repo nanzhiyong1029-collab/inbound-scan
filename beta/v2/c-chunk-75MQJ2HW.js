@@ -1,0 +1,1 @@
+var n={get(t,e){try{let r=localStorage.getItem(t);return r?JSON.parse(r):e}catch(r){return e}},set(t,e){try{return localStorage.setItem(t,JSON.stringify(e)),!0}catch(r){return!1}},del(t){try{localStorage.removeItem(t)}catch(e){}}};export{n as a};
