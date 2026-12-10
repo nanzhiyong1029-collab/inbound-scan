@@ -1,5 +1,5 @@
 {
- "build": "0113d3",
+ "build": "a8622e",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
