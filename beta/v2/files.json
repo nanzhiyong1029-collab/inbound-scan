@@ -1,5 +1,5 @@
 {
- "build": "d43024",
+ "build": "105282",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
