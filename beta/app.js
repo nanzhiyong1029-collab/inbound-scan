@@ -3,7 +3,7 @@
  * 原则：只采集原始资料，不做任何核对。先存手机（离线队列），再上传云端。 */
 (function () {
   'use strict';
-  var VERSION = '1.9.54-t349';
+  var VERSION = '1.9.54-t350';
   /** P-777: what people see = 「1.0 · t242」 (大版本 · t 编号); VERSION itself stays the cache / request version */
   var showVer = function (v) { var m = /-t(\d+)$/.exec(v); return m ? '1.0 · t' + m[1] : v; };
   var PL_MIX_MAX = 10;      // v1.9.52.2 P-052：一托最多 10 种商品，超过 2 种要确认「混托 N 样」
