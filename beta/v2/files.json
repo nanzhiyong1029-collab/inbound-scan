@@ -1,16 +1,16 @@
 {
- "build": "ba10f6",
+ "build": "96cb7f",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
   "v2/c-chunk-2I5AUW3K.js",
   "v2/c-chunk-2T2OCRI6.js",
   "v2/c-chunk-3RP5CMMO.js",
+  "v2/c-chunk-4D6IAUOH.js",
   "v2/c-chunk-75MQJ2HW.js",
   "v2/c-chunk-763KJG2F.js",
   "v2/c-chunk-B5MEKYLB.js",
   "v2/c-chunk-CODO36TV.js",
-  "v2/c-chunk-DD4DQOAG.js",
   "v2/c-chunk-DER5UVZJ.js",
   "v2/c-chunk-I25J5ZW4.js",
   "v2/c-chunk-II23N3LH.js",
