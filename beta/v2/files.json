@@ -1,5 +1,5 @@
 {
- "build": "da9234",
+ "build": "8879b1",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
