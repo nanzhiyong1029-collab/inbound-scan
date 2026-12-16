@@ -1,0 +1,1 @@
+import{b as r}from"./c-chunk-4FFP6RLY.js";import{b as n}from"./c-chunk-ZW6WWDRG.js";import{i as o}from"./c-chunk-D2DZIC7R.js";function d({loc:e,side:i}){return o("span",{class:"tnum",children:[n(e),i?o(r,{side:i}):null]})}export{d as a};
