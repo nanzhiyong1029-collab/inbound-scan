@@ -1,5 +1,5 @@
 {
- "build": "ed6a65",
+ "build": "6476ca",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
