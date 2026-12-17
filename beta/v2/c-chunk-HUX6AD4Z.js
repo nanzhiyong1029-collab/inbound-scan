@@ -1,0 +1,1 @@
+import{a as o}from"./c-chunk-75MQJ2HW.js";var i="v2:floors",e=o.get(i,{})||{};function g(t){!t||typeof t!="object"||(e=Object.fromEntries(Object.entries(t).filter(([n,r])=>/^[A-Z]$/.test(n)&&typeof r=="string"&&r.trim()).map(([n,r])=>[n,String(r).trim()])),o.set(i,e))}var c=t=>e[t]||"\u5730\u5806 "+t;export{g as a,c as b};
