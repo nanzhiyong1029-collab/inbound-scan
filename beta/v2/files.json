@@ -1,5 +1,5 @@
 {
- "build": "5b0024",
+ "build": "0f4c7c",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
@@ -10,6 +10,7 @@
   "v2/c-chunk-6T7I2K2J.js",
   "v2/c-chunk-75MQJ2HW.js",
   "v2/c-chunk-76P6UEQE.js",
+  "v2/c-chunk-7IN5VCNF.js",
   "v2/c-chunk-7TKXLY33.js",
   "v2/c-chunk-C6GZORTV.js",
   "v2/c-chunk-CGCBSWSE.js",
@@ -43,7 +44,6 @@
   "v2/c-chunk-X43UBGSM.js",
   "v2/c-chunk-XCWAXSBE.js",
   "v2/c-chunk-XRMDLECZ.js",
-  "v2/c-chunk-ZDIINOJM.js",
   "v2/c-chunk-ZIQATEXC.js",
   "v2/lp-test.html",
   "v2/p-auth.js",
