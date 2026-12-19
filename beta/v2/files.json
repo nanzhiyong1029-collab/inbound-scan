@@ -1,5 +1,5 @@
 {
- "build": "7b13bf",
+ "build": "3fd525",
  "target": "chrome61",
  "files": [
   "v2/boot.js",
@@ -10,7 +10,6 @@
   "v2/c-chunk-AQCUIFST.js",
   "v2/c-chunk-CODO36TV.js",
   "v2/c-chunk-D7BJXXW3.js",
-  "v2/c-chunk-DP2LR7EK.js",
   "v2/c-chunk-EO4U5LUK.js",
   "v2/c-chunk-FG7AT2H3.js",
   "v2/c-chunk-FSP63ULY.js",
@@ -41,6 +40,7 @@
   "v2/c-chunk-W3S6MBGJ.js",
   "v2/c-chunk-W5VC7QI7.js",
   "v2/c-chunk-XKRHDNSK.js",
+  "v2/c-chunk-YCXUWTZJ.js",
   "v2/c-chunk-ZGHTD24P.js",
   "v2/c-chunk-ZJ4FZ2OE.js",
   "v2/c-chunk-ZKQ5BXL5.js",
