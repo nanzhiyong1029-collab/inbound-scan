@@ -3,7 +3,7 @@
  * 原则：只采集原始资料，不做任何核对。先存手机（离线队列），再上传云端。 */
 (function () {
   'use strict';
-  var VERSION = '1.9.54-t469';
+  var VERSION = '1.9.54-t470';
   /** P-777: what people see = 「1.0 · t242」 (大版本 · t 编号); VERSION itself stays the cache / request version */
   var showVer = function (v) { var m = /-t(\d+)$/.exec(v); return m ? '1.0 · t' + m[1] : v; };
   var PL_MIX_MAX = 10;      // v1.9.52.2 P-052：一托最多 10 种商品，超过 2 种要确认「混托 N 样」
@@ -165,7 +165,7 @@
     if (devCheck.busy) throw e;
     devCheck.busy = true;
     return new Promise(function (r) { setTimeout(r, 2000); }).then(function () {
-      return fetch(cfg.u, { method: 'POST', body: JSON.stringify({ action: 'ping', dev: cfg.d }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' }).then(function (r) { return r.json(); });
+      return fetch(cfg.u, { method: 'POST', body: JSON.stringify({ action: 'ping', dev: cfg.d, fv: VERSION }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' }).then(function (r) { return r.json(); });
     }).then(function (d) {
       devCheck.busy = false;
       if (d.ok) throw Object.assign(new Error('网络不稳定，请再试一次'), { server: true });    // 第二次又好了：不动钥匙
